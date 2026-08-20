@@ -1,0 +1,57 @@
+REPORTE DE REVISIÓN - BOLSA DE EMPLEO / EMPLEATEC
+===================================================
+
+PROBLEMAS ENCONTRADOS
+---------------------
+1. El respaldo original Empleatec.sql contenía 21 consultas UPDATE muy grandes
+   para reconstruir avatares, certificados y adjuntos almacenados como BLOB.
+   Varias consultas se acercaban a 200 KB y el conjunto provocaba el error:
+   #2006 - MySQL server has gone away.
+
+2. Existían literales binarios dentro de los INSERT del respaldo. Se reemplazaron
+   por valores binarios vacíos para conservar los registros de texto sin forzar
+   la importación de archivos pesados.
+
+3. La instrucción correcta para activar las comprobaciones es:
+   SET FOREIGN_KEY_CHECKS = 1;
+   No debe utilizarse SET FOREIGN_KEY_CHECKS = ON; en este respaldo.
+
+4. En employer/app/drop-job.php se usaba la tabla inexistente
+   tbl_job_application. La tabla real es tbl_job_applications.
+
+5. El borrado de ofertas no utilizaba transacción y eliminaba primero la oferta.
+   Se corrigió para borrar las postulaciones relacionadas, borrar la oferta y
+   confirmar ambas operaciones juntas.
+
+ARCHIVOS PRINCIPALES
+--------------------
+- Empleatec.sql
+  Base reparada con los datos de texto incluidos en el respaldo y sin BLOB.
+
+- database/EmpleaTec_instalacion_limpia.sql
+  Instalación desde cero. Elimina y recrea todas las tablas.
+
+- database/Empleatec_original_NO_IMPORTAR.sql
+  Respaldo original conservado únicamente como referencia. No debe importarse.
+
+- database/actualizacion_admin.sql
+  Agrega el administrador a una base que ya funciona sin borrar datos.
+
+- database/INSTRUCCIONES_BASE_DATOS.txt
+  Pasos de importación y credenciales iniciales.
+
+COMPROBACIONES REALIZADAS
+-------------------------
+- 0 errores de sintaxis PHP en todos los archivos .php.
+- 14 tablas requeridas creadas por ambos SQL corregidos.
+- 14 tablas referenciadas por PHP; ninguna tabla faltante.
+- Ningún bloque hexadecimal grande permanece en los SQL corregidos.
+- Ninguna instrucción FOREIGN_KEY_CHECKS = ON permanece.
+- Consulta SQL más grande en la base reparada: aproximadamente 3 KB.
+
+NOTA
+----
+No fue posible levantar un servidor MySQL real dentro del entorno de revisión.
+La validación fue estructural, léxica y por correspondencia entre las consultas
+PHP y las tablas/columnas del esquema. La importación final debe realizarse en
+XAMPP o WampServer con MySQL/MariaDB iniciado.

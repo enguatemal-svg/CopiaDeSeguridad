@@ -1,0 +1,171 @@
+ACTUALIZACIÓN EMPLEATEC 2.0 - ADMINISTRACIÓN Y MEJORA PÚBLICA
+================================================================
+
+IMPORTANTE
+---------
+Esta carpeta contiene únicamente archivos NUEVOS o MODIFICADOS.
+No borre el proyecto original. Haga una copia de seguridad antes de instalar.
+
+La actualización está preparada para copiarse encima del proyecto actual,
+respetando exactamente la estructura de carpetas.
+
+1. QUÉ AGREGA ESTA ACTUALIZACIÓN
+--------------------------------
+- Nuevo rol: admin.
+- Panel administrativo en la carpeta /admin/.
+- Resumen con cantidades de postulantes, empresas, ofertas y postulaciones.
+- Listado y búsqueda de todos los postulantes.
+- Listado y búsqueda de todas las empresas.
+- Listado y búsqueda de todas las ofertas laborales.
+- Vista detallada de perfiles y ofertas en modo solo lectura.
+- Eliminación de postulantes y su información asociada.
+- Eliminación de empresas, sus ofertas y postulaciones asociadas.
+- Eliminación de ofertas y sus postulaciones.
+- Protección de las eliminaciones mediante sesión, rol, POST y token CSRF.
+- Cambio de contraseña para el administrador.
+- Inicio de sesión compatible con postulantes, empresas y administradores.
+- Conversión automática de contraseñas antiguas MD5 a password_hash al iniciar sesión.
+- Página de inicio reorganizada con búsqueda, estadísticas, recorrido de uso,
+  empresas vinculadas, vacantes recientes y accesos según el rol.
+- Directorio de empresas reorganizado con búsqueda por nombre, rubro, ciudad y país.
+
+2. ARCHIVOS QUE SE REEMPLAZAN
+-----------------------------
+Copie estos archivos sobre los existentes:
+
+/app/auth.php
+/css/style.css
+/footer.php
+/index.php
+/employers.php
+
+3. CARPETAS Y ARCHIVOS NUEVOS
+-----------------------------
+Copie completa la carpeta:
+
+/admin/
+
+La carpeta incluye:
+- Panel principal.
+- Postulantes.
+- Empresas.
+- Ofertas.
+- Detalles de cuentas y ofertas.
+- Acciones de eliminación.
+- Cambio de contraseña.
+- Estilos propios del administrador.
+
+4. INSTALACIÓN PASO A PASO
+--------------------------
+A. Detenga temporalmente Apache si otras personas usan el sistema.
+
+B. Realice una copia completa de la carpeta del proyecto, por ejemplo:
+   C:\xampp\htdocs\Bolsa-de-Empleo-Nelson-Torres_RESPALDO
+
+C. Copie todo el contenido de esta actualización dentro de la carpeta real:
+   C:\xampp\htdocs\Bolsa-de-Empleo-Nelson-Torres\
+
+D. Cuando Windows pregunte si desea reemplazar archivos, elija:
+   "Reemplazar los archivos en el destino".
+
+E. Abra phpMyAdmin:
+   http://localhost/phpmyadmin
+
+F. Seleccione la base de datos que utiliza EmpleaTec.
+
+G. Entre en la pestaña "Importar" y cargue:
+   database/actualizacion_admin.sql
+
+   Este SQL NO borra usuarios, empresas, ofertas ni postulaciones.
+   Solo crea la cuenta administradora si todavía no existe.
+
+5. ACCESO INICIAL DEL ADMINISTRADOR
+-----------------------------------
+Correo:
+admin@empleatec.local
+
+Contraseña:
+EmpleaTec2026!
+
+Después de iniciar sesión, vaya a:
+Administración > Contraseña
+
+y cambie la clave provisional.
+
+6. QUÉ PUEDE HACER EL ADMINISTRADOR
+-----------------------------------
+- Visualizar postulantes.
+- Visualizar empresas.
+- Visualizar ofertas.
+- Revisar postulaciones de una oferta.
+- Buscar y filtrar información.
+- Eliminar postulantes.
+- Eliminar empresas.
+- Eliminar ofertas.
+
+El administrador NO tiene formularios para editar los datos de otras cuentas.
+Esto evita alterar información personal o empresarial sin autorización.
+
+7. COMPORTAMIENTO DE LAS ELIMINACIONES
+--------------------------------------
+Al eliminar un POSTULANTE se eliminan también:
+- Estudios.
+- Experiencia.
+- Idiomas.
+- Certificaciones.
+- Referencias.
+- Capacitaciones.
+- Adjuntos.
+- Postulaciones.
+- Tokens de recuperación vinculados.
+
+Al eliminar una EMPRESA se eliminan también:
+- Todas sus ofertas.
+- Las postulaciones recibidas en esas ofertas.
+- Tokens de recuperación vinculados.
+
+Al eliminar una OFERTA se eliminan también:
+- Las postulaciones vinculadas a esa oferta.
+
+Todas estas operaciones son permanentes. Por eso se muestra una confirmación.
+
+8. PRUEBAS RECOMENDADAS
+-----------------------
+[ ] Iniciar sesión como administrador.
+[ ] Abrir el resumen administrativo.
+[ ] Buscar un postulante.
+[ ] Abrir el detalle del postulante.
+[ ] Buscar una empresa.
+[ ] Abrir el detalle y revisar sus ofertas.
+[ ] Abrir una oferta y revisar las postulaciones.
+[ ] Crear una cuenta de prueba y eliminarla desde administración.
+[ ] Registrar una empresa de prueba, publicar una oferta y eliminarla.
+[ ] Cambiar la contraseña del administrador.
+[ ] Cerrar sesión y verificar que /admin/ no pueda abrirse sin iniciar sesión.
+[ ] Revisar inicio, vacantes, empresas, personas y contacto en computadora y celular.
+
+9. NO REEMPLAZAR LA BASE DE DATOS COMPLETA
+-----------------------------------------
+Para esta actualización NO importe nuevamente EmpleaTec_corregida.sql, porque
+esa base limpia puede borrar información al recrear tablas.
+
+Importe únicamente:
+database/actualizacion_admin.sql
+
+10. POSIBLES ERRORES
+--------------------
+- Si el administrador vuelve al login:
+  Revise que actualizacion_admin.sql se haya importado en la base correcta.
+
+- Si aparece "No fue posible conectar":
+  Revise constants/db_config.php y confirme que MySQL esté iniciado.
+
+- Si los estilos no cambian:
+  Presione Ctrl + F5 para limpiar la caché del navegador.
+
+- Si aparece página 404 al entrar a /admin/:
+  Confirme que copió la carpeta admin completa en la raíz del proyecto.
+
+VERSIÓN
+-------
+EmpleaTec 2.0 - Módulo administrador y reorganización pública.

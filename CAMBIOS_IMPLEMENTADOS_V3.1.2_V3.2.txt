@@ -1,0 +1,97 @@
+EMPLEATEC — CAMBIOS IMPLEMENTADOS V3.1.2 + V3.2
+================================================
+
+V3.1.2 — PULIDO
+----------------
+1. MENSAJES
+- Se unificaron mensajes de éxito, advertencia y error.
+- Se tradujeron mensajes heredados frecuentes.
+- Los mensajes positivos pueden desaparecer suavemente después de unos segundos.
+- Los errores y advertencias permanecen visibles.
+
+2. ESTADOS VACÍOS
+- Mis postulaciones sin registros: explica qué hacer y ofrece acceso a vacantes.
+- Vacantes sin resultados: muestra explicación y opción de limpiar filtros.
+- Empresas sin resultados: muestra explicación y opción de limpiar búsqueda.
+- Empresa sin vacantes: ofrece acción para publicar una nueva.
+- Dashboard sin postulaciones/recomendaciones/postulantes: muestra una orientación en vez de un espacio vacío.
+
+3. TRADUCCIONES Y COHERENCIA
+- Modalidades: Full Time / Part Time / Freelance / Internship, etc. se presentan en español.
+- Experiencia heredada se presenta en español.
+- Etiquetas visibles de formularios y menús fueron normalizadas.
+- Se conservaron valores antiguos cuando son necesarios internamente para compatibilidad.
+
+4. CAMPOS OBLIGATORIOS
+- Los campos HTML required muestran un asterisco rojo de forma automática.
+- Los formularios incluyen una nota de "Campos obligatorios".
+- No se cambió la lógica funcional de validación solo por este indicador visual.
+
+5. PEQUEÑOS AJUSTES VISUALES
+- Se mantiene la paleta rojo / negro / gris de EmpleaTec V3.1.
+- Se mejoraron contraste, tarjetas, paneles, espaciados y responsive de los nuevos componentes.
+
+V3.2 — EXPERIENCIA DE USUARIO
+-----------------------------
+1. DASHBOARD DEL POSTULANTE
+- Saludo y resumen rápido.
+- Porcentaje del perfil.
+- Número de postulaciones.
+- Vacantes sugeridas/disponibles.
+- Número de empresas.
+- Lista de elementos completados y pendientes del perfil.
+- Resumen de postulaciones recientes y su estado.
+
+2. PROGRESO DEL PERFIL DEL POSTULANTE
+El porcentaje se calcula con información real del sistema, considerando:
+- datos personales;
+- carrera y situación académica;
+- presentación profesional;
+- fotografía;
+- educación;
+- experiencia;
+- idiomas;
+- certificaciones.
+
+3. OFERTAS SEGÚN CARRERA
+- Se intenta relacionar la carrera/título del postulante con las categorías existentes.
+- Se excluyen vacantes a las que el usuario ya se postuló.
+- Si no existen coincidencias suficientes, se muestran otras vacantes disponibles y se indica correctamente en el título.
+- No se utiliza IA ni un servicio externo.
+
+4. DASHBOARD DE EMPRESA
+- Porcentaje del perfil empresarial.
+- Número de vacantes publicadas.
+- Número total de postulaciones recibidas.
+- Número de postulantes únicos.
+- Postulantes recientes.
+- Lista de información empresarial completada/pendiente.
+- Vacantes recientes y cantidad de postulantes por vacante.
+
+5. ESTADOS DE POSTULACIÓN
+Estados incluidos:
+- Enviada
+- En revisión
+- Preseleccionado
+- No seleccionado
+- Finalizado
+
+La empresa solo puede cambiar el estado de una postulación cuando la vacante pertenece a su propia cuenta.
+El postulante puede consultar el estado desde "Mis postulaciones".
+
+6. BASE DE DATOS
+La migración database/actualizacion_v3_2.sql agrega de forma incremental:
+- tbl_job_applications.status
+- tbl_job_applications.status_updated_at
+No recrea tablas ni elimina cuentas, empresas, vacantes o postulaciones.
+
+ARCHIVOS IMPORTANTES NUEVOS
+----------------------------
+- employee/constants/dashboard-data.php
+- employer/constants/dashboard-data.php
+- employer/app/update-application-status.php
+- database/actualizacion_v3_2.sql
+
+NOTA
+----
+La V3.3 de seguridad queda deliberadamente separada para evitar mezclar cambios de autenticación/correo con esta actualización de experiencia de usuario.

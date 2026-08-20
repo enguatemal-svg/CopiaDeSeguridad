@@ -1,0 +1,61 @@
+EMPLEATEC - INSTRUCCIONES PARA CORREGIR LA BASE DE DATOS
+========================================================
+
+OPCIÓN RECOMENDADA: CONSERVAR LOS DATOS
+---------------------------------------
+Importe el archivo ubicado en la raíz del proyecto:
+
+  Empleatec.sql
+
+Esta versión conserva los usuarios, ofertas, postulaciones y datos de texto que estaban incluidos en el respaldo subido.
+Los archivos binarios antiguos (avatares, certificados y adjuntos) se dejan
+vacíos porque las consultas gigantes causaban el error:
+
+  #2006 - MySQL server has gone away
+
+PASOS EN PHPMYADMIN
+-------------------
+1. Inicie Apache y MySQL desde XAMPP o WampServer.
+2. Abra http://localhost/phpmyadmin
+3. Si existe una base "empleatec" con información importante, expórtela primero como respaldo.
+4. Entre en la pestaña "Importar".
+5. Seleccione Empleatec.sql.
+6. No escriba ni ejecute SET FOREIGN_KEY_CHECKS = ON.
+   La sintaxis compatible usada en el archivo es:
+
+      SET FOREIGN_KEY_CHECKS = 0;
+      SET FOREIGN_KEY_CHECKS = 1;
+
+7. Al finalizar, confirme que exista la base "empleatec".
+8. Revise constants/db_config.php. Para XAMPP normalmente debe contener:
+
+      servidor: localhost
+      usuario: root
+      contraseña: vacía
+      base: empleatec
+
+ACCESO DE ADMINISTRADOR
+-----------------------
+Correo: admin@empleatec.local
+Clave:  EmpleaTec2026!
+
+Cambie esta contraseña después del primer inicio de sesión.
+
+INSTALACIÓN LIMPIA
+------------------
+Si la importación anterior falla porque la estructura actual está demasiado
+dañada, importe:
+
+  database/EmpleaTec_instalacion_limpia.sql
+
+ADVERTENCIA: esta alternativa elimina y recrea todas las tablas, por lo que
+borra los datos actuales.
+
+ARCHIVO QUE NO DEBE IMPORTARSE
+------------------------------
+No importe:
+
+  database/Empleatec_original_NO_IMPORTAR.sql
+
+Se conserva únicamente como respaldo. Contiene bloques binarios enormes y fue
+la causa principal del cierre de la conexión MySQL durante la importación.

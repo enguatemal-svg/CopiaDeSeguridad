@@ -1,0 +1,54 @@
+EMPLEATEC V3.1.1 - AJUSTES PUNTUALES
+====================================
+
+Este parche NO modifica la base de datos ni la lógica de roles, registro, postulaciones o seguridad.
+Solo corrige los puntos solicitados después de la V3.1 visual.
+
+ARCHIVOS INCLUIDOS
+------------------
+css/style.css
+js/customs.js
+explore-job.php
+employee/index.php
+employer/index.php
+
+CAMBIOS
+-------
+1. Barra superior / toolbar
+   - Mantiene una altura fija al hacer scroll.
+   - Evita que logo, navegación y botones cambien de posición o agranden el encabezado.
+   - La causa era que el JavaScript quitaba la clase navbar-default al activar el modo sticky.
+
+2. "Cómo funciona"
+   - Se mantiene la sección dentro de Inicio.
+   - Se elimina de la barra superior para no duplicar el acceso.
+   - También desaparece del menú móvil.
+
+3. explore-job.php
+   - Corrige Warning: Undefined variable $sta.
+   - Acepta modalidades antiguas en inglés y actuales en español.
+   - Full Time -> Tiempo completo
+   - Part Time -> Medio tiempo
+   - Freelance -> Trabajo independiente
+   - Si aparece otro valor, se muestra de forma segura en vez de generar un Warning.
+
+4. Limpieza de información técnica visible
+   - Se retira "Último ingreso" / "Último inicio de sesión" de los perfiles, ya que mostraba información técnica de fecha y zona horaria que no aporta al usuario final.
+   - El valor legado "Your professional" ya no se muestra: se presenta "Carrera no registrada".
+   - Se traducen placeholders antiguos del perfil de empresa (website/city/street).
+
+INSTALACIÓN
+-----------
+1. Haz una copia del proyecto actual.
+2. Descomprime este parche.
+3. Copia TODO el contenido dentro de la raíz del proyecto.
+4. Acepta "Reemplazar los archivos en el destino".
+5. NO importes ningún SQL.
+6. En Chrome presiona Ctrl + F5 para evitar que se use CSS/JS en caché.
+
+PRUEBA RÁPIDA
+-------------
+- Inicia sesión como postulante y baja la página: la barra debe conservar la misma altura.
+- Comprueba que "Cómo funciona" ya no aparece en la barra.
+- Abre una vacante que antes mostraba el Warning de $sta.
+- Revisa Perfil de postulante y Perfil de empresa.

@@ -1,0 +1,86 @@
+EMPLEATEC - ACTUALIZACIÓN V3
+============================
+
+OBJETIVO
+-------
+Este paquete actualiza la versión corregida de EmpleaTec sin sustituir la base de datos completa.
+Está preparado para copiarse encima del proyecto actual conservando la estructura de carpetas.
+
+ANTES DE INSTALAR (OBLIGATORIO)
+-------------------------------
+1. Haz una copia completa de la carpeta actual del proyecto.
+2. En phpMyAdmin selecciona la base que utiliza EmpleaTec y usa Exportar > Rápido > SQL.
+3. Guarda ese respaldo antes de continuar.
+
+INSTALACIÓN
+-----------
+1. Descomprime esta carpeta.
+2. Copia TODO su contenido dentro de la raíz del proyecto actual.
+   Ejemplo:
+   C:\xampp\htdocs\Bolsa-Empleo-Corregido\
+3. Cuando Windows pregunte, elige "Reemplazar los archivos en el destino".
+4. NO reemplaces constants/db_config.php: este parche no lo incluye.
+5. NO vuelvas a importar una base de datos completa.
+
+BASE DE DATOS
+-------------
+A) Opcional pero recomendado: en phpMyAdmin ejecuta primero:
+   database/VERIFICAR_ANTES_V3.sql
+   Este archivo SOLO consulta datos y ayuda a detectar correos o postulaciones duplicadas.
+
+B) Después selecciona la BASE ACTUAL de EmpleaTec e importa:
+   database/actualizacion_v3.sql
+
+La migración:
+- normaliza correos a minúsculas y sin espacios externos;
+- intenta crear una restricción UNIQUE para email si no hay duplicados previos;
+- traduce modalidades laborales y niveles académicos antiguos;
+- elimina postulaciones duplicadas conservando la más antigua y evita nuevas duplicaciones;
+- traduce mensajes principales del sistema;
+- no elimina usuarios, empresas ni vacantes.
+
+IMPORTANTE SOBRE CORREOS DUPLICADOS
+-----------------------------------
+Si ya existen dos cuentas con el mismo correo, la migración NO creará el índice UNIQUE hasta que se revisen esos duplicados.
+Aun así, el registro V3 comprueba el correo tanto en pantalla como en el servidor y evita crear nuevos duplicados.
+
+PRUEBA DESPUÉS DE INSTALAR
+--------------------------
+1. Pulsa Ctrl+F5 en el navegador para limpiar estilos almacenados.
+2. Visitante:
+   - Inicio, Vacantes, Empresas, Cómo funciona y Contacto.
+   - Buscador de vacantes: Categoría > texto > icono de lupa.
+   - Buscador de empresas.
+   - Tarjetas: pasar el mouse, "Ver más" y ventana emergente.
+3. Registro postulante:
+   - completar datos principales;
+   - probar correo nuevo;
+   - probar un correo ya registrado y comprobar que el formulario no borra los datos.
+4. Postulante:
+   - iniciar sesión;
+   - comprobar que NO existe un directorio de otros postulantes;
+   - consultar Empresas y Vacantes;
+   - revisar perfil, carrera, Educación, experiencia e idiomas;
+   - postularse y comprobar que no puede postularse dos veces a la misma oferta.
+5. Empresa:
+   - iniciar sesión;
+   - actualizar perfil;
+   - publicar, editar y eliminar una oferta propia;
+   - comprobar que solo puede ver postulantes de sus propias ofertas.
+6. Administrador:
+   - comprobar que puede consultar todos los postulantes, empresas y ofertas;
+   - comprobar que otros roles no pueden abrir rutas administrativas.
+7. Revisar que las modalidades se muestren en español: "Tiempo completo", "Medio tiempo", etc.
+8. Revisar el pie de página: "Desarrollado por la carrera de Desarrollo de Software".
+
+FUNCIÓN APLAZADA
+----------------
+La verificación del correo mediante código enviado por email NO se implementó en esta versión por decisión del equipo.
+Queda como mejora posterior porque requiere configurar correctamente el servicio SMTP/correo y su flujo de verificación.
+
+NOTA DE SEGURIDAD
+-----------------
+Las cuentas nuevas utilizan password_hash(). El inicio de sesión conserva compatibilidad con cuentas antiguas MD5 y las migra a un hash moderno al iniciar sesión correctamente.
+Las rutas administrativas y la visualización de postulantes se controlan por rol.
+
+Si algo falla, NO sigas modificando la única copia funcional: restaura el respaldo del proyecto y la base de datos y revisa el error antes de continuar.

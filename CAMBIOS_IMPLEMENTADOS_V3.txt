@@ -1,0 +1,112 @@
+EMPLEATEC V3 - CAMBIOS IMPLEMENTADOS
+====================================
+
+1. INTERFAZ Y COHERENCIA VISUAL
+- Fondo de Inicio estable y con mejor contraste.
+- Tipografía unificada en el sistema.
+- Botones "Iniciar sesión" y "Registrarse" visualmente diferenciados.
+- Corrección de mayúsculas/minúsculas y términos visibles.
+- "Personas" se sustituye por "Postulantes" donde corresponde.
+- Modalidades laborales visibles en español.
+- Pie de página: "Desarrollado por la carrera de Desarrollo de Software".
+
+2. INICIO Y NAVEGACIÓN
+- Se mantienen como valor agregado los indicadores de Vacantes, Empresas y Postulantes registrados.
+- Se incorporan empresas destacadas mediante tarjetas coherentes con la sección Empresas.
+- Al pasar el mouse aparece "Ver más".
+- El detalle rápido de empresa se abre en una pantalla emergente.
+- Se elimina el directorio público de postulantes.
+
+3. CÓMO FUNCIONA
+- Se añade una guía para Postulantes.
+- Se añade una guía para Empresas.
+- Se explica el flujo básico según cada rol.
+
+4. BÚSQUEDA DE VACANTES
+- Orden actualizado: primero Categoría y después Palabra clave.
+- Se elimina País del buscador de vacantes.
+- Se elimina la palabra "Buscar" y se mantiene un botón con icono de lupa.
+- La búsqueda considera título, descripción, requisitos, categoría y empresa.
+
+5. EMPRESAS
+- Buscador de empresas disponible de forma pública y para los roles previstos.
+- Se elimina el párrafo introductorio innecesario.
+- Tarjetas de empresa con nombre, rubro, ubicación y número de vacantes.
+- Tarjetas coherentes entre Inicio y Empresas.
+- Hover "Ver más" y pantalla emergente de detalle.
+
+6. REGISTRO TIPO SECCIONES / REFERENCIA SIGA
+Postulante:
+- Nombres y apellidos.
+- Carrera / título profesional.
+- Situación académica.
+- Ciudad y país.
+- Teléfono.
+- Correo.
+- Presentación breve opcional.
+- Contraseña.
+
+Empresa:
+- Nombre.
+- Rubro / actividad.
+- Ciudad y país.
+- Teléfono.
+- Número de colaboradores.
+- Año de establecimiento.
+- Página web opcional.
+- Descripción breve opcional.
+- Correo y contraseña.
+
+Los campos están agrupados por secciones para que la cuenta no empiece con un perfil prácticamente vacío.
+
+7. CORREO DUPLICADO
+- Validación inmediata del correo antes de enviar el formulario.
+- Mensaje: el correo ya fue registrado.
+- Validación adicional en el servidor.
+- Los datos ya escritos se conservan si ocurre un error de registro.
+- Migración SQL intenta proteger el email con una restricción UNIQUE cuando los datos existentes lo permiten.
+
+8. PERFIL DEL POSTULANTE
+- Mayor organización por secciones.
+- Educación se presenta como sección desplegable en la navegación lateral del perfil.
+- La carrera / título profesional se muestra en el resumen lateral.
+- Se corrigieron procesos de guardado de formación académica y adjuntos detectados en pruebas anteriores.
+
+9. ROLES Y PRIVACIDAD
+Visitante:
+- Puede consultar Vacantes, Empresas, Cómo funciona y Contacto.
+- No puede consultar un directorio público de postulantes.
+
+Postulante:
+- Puede ver Empresas y Vacantes.
+- Solo puede consultar su propio perfil detallado.
+- No puede consultar otros postulantes mediante menú ni URL directa.
+
+Empresa:
+- Administra sus propias ofertas.
+- Solo puede ver el detalle de postulantes que aplicaron a una oferta de esa empresa.
+- No puede consultar postulantes vinculados únicamente a otra empresa.
+
+Administrador:
+- Mantiene el panel administrativo existente.
+- Puede consultar todos los postulantes, empresas y ofertas.
+- No se habilita edición de información ajena; conserva acciones administrativas previstas como eliminación.
+
+10. OFERTAS Y POSTULACIONES
+- Se reforzó la publicación y edición de ofertas propias.
+- Se corrigió la eliminación de ofertas y sus postulaciones relacionadas.
+- Se impide registrar la misma postulación más de una vez.
+- La empresa consulta postulantes desde una oferta que le pertenece.
+
+11. SEGURIDAD
+- Contraseñas nuevas con password_hash().
+- Compatibilidad con cuentas MD5 antiguas y migración automática al iniciar sesión.
+- Consultas preparadas en procesos actualizados.
+- Regeneración de sesión al autenticar.
+- Validación de roles en accesos sensibles.
+- Restricción directa a perfiles de postulantes según rol y relación con la oferta.
+- Tokens de recuperación generados con random_bytes().
+
+12. FUNCIÓN DIFERIDA
+- Verificación de correo mediante código enviado por email: pendiente para una actualización posterior.
+  No se declara como implementada en V3.

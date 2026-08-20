@@ -1,0 +1,9 @@
+<?php
+date_default_timezone_set('America/Guayaquil');
+require '../../constants/db_config.php'; require '../constants/check-login.php'; require '../../constants/uniques.php';
+if(!$user_online || $myrole!=='employer' || $_SERVER['REQUEST_METHOD']!=='POST'){header('Location: ../../login.php');exit;}
+$title=trim($_POST['title']??'');$city=trim($_POST['city']??'');$country=trim($_POST['country']??'');$category=trim($_POST['category']??'');$type=trim($_POST['jobtype']??'');$exp=trim($_POST['experience']??'');$desc=trim($_POST['description']??'');$req=trim($_POST['requirements']??'');$resp=trim($_POST['responsiblities']??'');$deadline=trim($_POST['deadline']??'');
+if($title===''||$city===''||$category===''||$type===''||$desc===''||$req===''||$resp===''||$deadline===''){header('Location: ../post-job.php?r=4568');exit;}
+$jobId=(string)get_rand_numbers(10);$postDate=date('F d, Y');
+try{$conn=new PDO("mysql:host={$servername};dbname={$dbname};charset=utf8mb4",$username,$password,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);$stmt=$conn->prepare('INSERT INTO tbl_jobs (job_id,title,city,country,category,type,experience,description,responsibility,requirements,company,date_posted,closing_date) VALUES (:jobid,:title,:city,:country,:category,:type,:experience,:description,:responsibility,:requirements,:company,:dateposted,:closingdate)');$stmt->execute([':jobid'=>$jobId,':title'=>ucwords($title),':city'=>ucwords($city),':country'=>$country!==''?$country:'Ecuador',':category'=>$category,':type'=>$type,':experience'=>$exp,':description'=>$desc,':responsibility'=>$resp,':requirements'=>$req,':company'=>$myid,':dateposted'=>$postDate,':closingdate'=>$deadline]);header('Location: ../post-job.php?r=9843');exit;}catch(PDOException $e){header('Location: ../post-job.php?r=4568');exit;}
+?>

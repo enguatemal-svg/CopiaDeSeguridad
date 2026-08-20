@@ -1,0 +1,26 @@
+ARCHIVOS MODIFICADOS
+- app/auth.php
+- css/style.css
+- footer.php
+- index.php
+- employers.php
+
+ARCHIVOS NUEVOS
+- admin/index.php
+- admin/users.php
+- admin/companies.php
+- admin/jobs.php
+- admin/account-detail.php
+- admin/job-detail.php
+- admin/change-password.php
+- admin/constants/bootstrap.php
+- admin/partials/header.php
+- admin/partials/sidebar.php
+- admin/partials/footer.php
+- admin/assets/admin.css
+- admin/app/delete-user.php
+- admin/app/delete-company.php
+- admin/app/delete-job.php
+- admin/app/change-password.php
+- database/actualizacion_admin.sql
+- LEEME_IMPLEMENTACION.txt

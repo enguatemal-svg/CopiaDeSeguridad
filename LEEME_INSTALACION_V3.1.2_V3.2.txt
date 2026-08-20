@@ -1,0 +1,103 @@
+EMPLEATEC — ACTUALIZACIÓN COMBINADA V3.1.2 + V3.2
+=====================================================
+
+OBJETIVO
+-------
+Este parche parte de la versión funcional V3.1.1 y agrega únicamente:
+
+V3.1.2 — Pulido
+- Mensajes del sistema más claros y consistentes.
+- Estados vacíos útiles en vez de espacios sin información.
+- Traducciones y etiquetas visibles en español.
+- Indicadores visuales para campos obligatorios.
+- Ajustes pequeños de contraste, espaciado y coherencia visual.
+
+V3.2 — Experiencia de usuario
+- Dashboard para postulante.
+- Dashboard para empresa.
+- Progreso del perfil y lista de información pendiente.
+- Recomendaciones de vacantes relacionadas con la carrera cuando es posible.
+- Historial de postulaciones con estados.
+- La empresa puede actualizar el estado de quienes postularon a sus propias ofertas.
+
+NO INCLUYE V3.3
+---------------
+Esta actualización NO implementa todavía:
+- verificación del correo mediante código;
+- nueva recuperación de contraseña;
+- eliminación definitiva de compatibilidad MD5 heredada;
+- logs administrativos.
+Esos cambios deben realizarse en una actualización de seguridad independiente.
+
+ANTES DE INSTALAR
+-----------------
+1. Haz una copia completa de la carpeta actual del proyecto.
+2. Exporta la base de datos activa desde phpMyAdmin (Exportar > Rápido > SQL).
+3. Confirma en constants/db_config.php cuál es la base de datos activa.
+
+INSTALACIÓN DE ARCHIVOS
+-----------------------
+1. Descomprime esta carpeta.
+2. Copia TODO el contenido interno de Actualizacion_EmpleaTec_v3.1.2_y_v3.2.
+3. Pégalo en la raíz de tu proyecto actual, por ejemplo:
+
+   C:\xampp\htdocs\Bolsa-Empleo-Actual\
+
+4. Cuando Windows pregunte, selecciona "Reemplazar los archivos en el destino".
+
+IMPORTANTE: el parche NO contiene constants/db_config.php, por lo que no cambia tu conexión.
+
+ACTUALIZACIÓN DE BASE DE DATOS
+------------------------------
+Después de copiar los archivos:
+
+1. Abre phpMyAdmin.
+2. Selecciona la BASE ACTUAL usada por el proyecto.
+3. Entra en Importar.
+4. Importa ÚNICAMENTE:
+
+   database/actualizacion_v3_2.sql
+
+NO importes nuevamente una base completa.
+
+La migración es incremental: conserva usuarios, empresas, vacantes y postulaciones.
+Agrega a tbl_job_applications:
+- status
+- status_updated_at
+
+y deja las postulaciones antiguas con el estado inicial "Enviada".
+
+DESPUÉS DE INSTALAR
+-------------------
+En Chrome presiona Ctrl + F5 para limpiar la caché del CSS y JavaScript.
+
+PRUEBAS RÁPIDAS RECOMENDADAS
+----------------------------
+POSTULANTE
+1. Inicia sesión con una cuenta de postulante.
+2. Revisa el nuevo resumen del perfil.
+3. Comprueba el porcentaje de perfil completado.
+4. Revisa las vacantes recomendadas/disponibles.
+5. Abre "Mis postulaciones".
+6. Postúlate a una vacante y verifica que aparezca como "Enviada".
+
+EMPRESA
+1. Inicia sesión con una empresa.
+2. Revisa el nuevo resumen de la empresa.
+3. Comprueba cantidad de vacantes y postulantes.
+4. Abre una vacante propia > postulantes.
+5. Cambia el estado de una postulación a "En revisión".
+6. Vuelve a entrar como postulante y comprueba el nuevo estado.
+
+PULIDO
+1. Revisa formularios: los campos required deben mostrar *.
+2. Revisa una búsqueda sin resultados: debe aparecer un estado vacío explicativo.
+3. Revisa etiquetas de modalidades y experiencia: deben mostrarse en español.
+4. Revisa mensajes de éxito/error.
+
+SI ALGO FALLA
+-------------
+- No vuelvas a importar una base completa encima de tus datos.
+- Restaura primero la copia del proyecto si el problema es de archivos.
+- Si el problema apareció después de la migración SQL, conserva el respaldo SQL realizado antes de instalar.
+- Envía captura del error y la página exacta donde aparece.
